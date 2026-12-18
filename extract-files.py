@@ -23,6 +23,35 @@ namespace_imports = [
 ]
 
 blob_fixups: blob_fixups_user_type = {
+    # Isolate the vendor Bluetooth Audio V3 session stack.
+    (
+        'vendor/lib/hw/audio.bluetooth.default.so',
+        'vendor/lib64/hw/audio.bluetooth.default.so',
+    ): blob_fixup()
+        .replace_needed(
+            'libbluetooth_audio_session.so',
+            'libbluetooth_audio_session_vendor_legacy.so',
+        ),
+
+    (
+        'vendor/lib/libbluetooth_audio_session_vendor_legacy.so',
+        'vendor/lib64/libbluetooth_audio_session_vendor_legacy.so',
+    ): blob_fixup()
+        .replace_needed(
+            'libbluetooth_audio_session_aidl.so',
+            'libbluetooth_audio_session_aidl_vendor_legacy.so',
+        ),
+
+    # MediaTek Bluetooth: Common V1 -> V2.
+    (
+        'vendor/lib/vendor.mediatek.hardware.bluetooth.audio-V1-ndk.so',
+        'vendor/lib64/vendor.mediatek.hardware.bluetooth.audio-V1-ndk.so',
+    ): blob_fixup()
+        .replace_needed(
+            'android.hardware.audio.common-V1-ndk.so',
+            'android.hardware.audio.common-V2-ndk.so',
+        ),
+
     'vendor/lib64/libmtkcam_hal_aidl_common.so': blob_fixup()
         .replace_needed(
             'android.hardware.camera.common-V2-ndk.so',
